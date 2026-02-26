@@ -27,14 +27,13 @@ struct SessionView: View {
             .padding()
 
             // Tab content
-            TabView(selection: $viewModel.currentTab) {
-                liveRecordTab
-                    .tag(SessionTab.liveRecord)
-
-                postSessionTab
-                    .tag(SessionTab.postSession)
+            Group {
+                if viewModel.currentTab == .liveRecord {
+                    liveRecordTab
+                } else {
+                    postSessionTab
+                }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
 
             // Note format selector
             Divider()
@@ -72,9 +71,7 @@ struct SessionView: View {
         .navigationTitle("Recording Session")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $viewModel.showingNoteReview) {
-            if let session = viewModel.session {
-                NoteReviewView(session: session)
-            }
+            NoteReviewView(session: viewModel.session)
         }
         .alert("Error", isPresented: .constant(viewModel.errorMessage != nil)) {
             Button("OK") {
@@ -88,7 +85,7 @@ struct SessionView: View {
     }
 
     // MARK: - Live Record Tab
-    private var liveRecordTab: View {
+    private var liveRecordTab: some View {
         VStack(spacing: 20) {
             // Waveform visualizer (simplified)
             WaveformView(audioLevel: viewModel.audioLevel)
@@ -172,7 +169,7 @@ struct SessionView: View {
     }
 
     // MARK: - Post-Session Tab
-    private var postSessionTab: View {
+    private var postSessionTab: some View {
         VStack(spacing: 20) {
             // Import audio button
             Button {
@@ -229,8 +226,8 @@ struct WaveformView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .onChange(of: audioLevel) { newLevel in
-            updateBars(level: newLevel)
+        .onChange(of: audioLevel) {
+            updateBars(level: audioLevel)
         }
     }
 
@@ -240,14 +237,6 @@ struct WaveformView: View {
         // Add new bar at the end with some randomization for visual effect
         let randomFactor = Float.random(in: 0.8...1.2)
         bars.append(min(1.0, level * randomFactor))
-    }
-}
-
-// MARK: - Session View Model Extension
-extension SessionViewModel {
-    var session: Session? {
-        // Expose session for sheet presentation
-        return nil // This should return the actual session
     }
 }
 

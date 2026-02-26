@@ -26,7 +26,7 @@ struct SLPNoteAppApp: App {
                         .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 }
             }
-            .onChange(of: scenePhase) { newPhase in
+            .onChange(of: scenePhase) { oldPhase, newPhase in
                 if appLockEnabled {
                     handleScenePhaseChange(newPhase)
                 }

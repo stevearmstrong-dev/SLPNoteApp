@@ -109,7 +109,7 @@ struct SettingsView: View {
         var error: NSError?
 
         if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
-            biometricType = context.biometryType == .faceID ? .faceID : .touchID
+            biometricType = context.customBiometryType
         } else {
             biometricType = .none
         }
@@ -131,16 +131,19 @@ enum BiometricType {
     case none
     case faceID
     case touchID
+    case opticID
 }
 
 extension LAContext {
-    var biometryType: BiometricType {
+    var customBiometryType: BiometricType {
         if #available(iOS 11.0, *) {
             switch self.biometryType {
             case .faceID:
                 return .faceID
             case .touchID:
                 return .touchID
+            case .opticID:
+                return .opticID
             case .none:
                 return .none
             @unknown default:

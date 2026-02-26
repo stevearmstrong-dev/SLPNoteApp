@@ -10,7 +10,7 @@ import SwiftUI
 struct NoteReviewView: View {
     @StateObject private var viewModel: NoteViewModel
     @Environment(\.dismiss) var dismiss
-    @State private var editingSection: String?
+    @State private var editingSection: EditableSection?
     @State private var editText: String = ""
 
     init(session: Session) {
@@ -28,7 +28,7 @@ struct NoteReviewView: View {
                                 title: sectionName,
                                 content: viewModel.sections[sectionName] ?? "",
                                 onEdit: {
-                                    editingSection = sectionName
+                                    editingSection = EditableSection(name: sectionName)
                                     editText = viewModel.sections[sectionName] ?? ""
                                 }
                             )
@@ -89,10 +89,10 @@ struct NoteReviewView: View {
             }
             .sheet(item: $editingSection) { section in
                 SectionEditSheet(
-                    sectionName: section,
+                    sectionName: section.name,
                     text: $editText,
                     onSave: {
-                        viewModel.updateSection(name: section, content: editText)
+                        viewModel.updateSection(name: section.name, content: editText)
                         editingSection = nil
                     }
                 )
@@ -117,6 +117,12 @@ struct NoteReviewView: View {
             }
         }
     }
+}
+
+// MARK: - Editable Section
+struct EditableSection: Identifiable {
+    let id = UUID()
+    let name: String
 }
 
 // MARK: - Section Edit View
@@ -203,11 +209,6 @@ struct ShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
-}
-
-// MARK: - Identifiable String Extension
-extension String: Identifiable {
-    public var id: String { self }
 }
 
 // MARK: - Previews

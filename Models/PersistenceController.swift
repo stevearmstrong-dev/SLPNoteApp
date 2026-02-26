@@ -66,15 +66,12 @@ struct PersistenceController {
 
         if inMemory {
             container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
+        } else {
+            // Enable encryption for privacy
+            if let description = container.persistentStoreDescriptions.first {
+                description.setOption(FileProtectionType.complete as NSObject, forKey: NSPersistentStoreFileProtectionKey)
+            }
         }
-
-        // Enable encryption for privacy
-        guard let description = container.persistentStoreDescriptions.first else {
-            fatalError("Failed to retrieve persistent store description")
-        }
-
-        // Set store options
-        description.setOption(FileProtectionType.complete as NSObject, forKey: NSPersistentStoreFileProtectionKey)
 
         container.loadPersistentStores { storeDescription, error in
             if let error = error as NSError? {

@@ -29,7 +29,7 @@ class SessionViewModel: ObservableObject {
     private let speechRecognizer = SpeechRecognitionService()
     private let persistence: PersistenceController
 
-    private var session: Session
+    var session: Session
     private var audioFileURL: URL?
     private var cancellables = Set<AnyCancellable>()
 
