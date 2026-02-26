@@ -1,0 +1,214 @@
+{
+  "templates": [
+    {
+      "format": "SOAP",
+      "sections": [
+        {
+          "name": "Subjective",
+          "keywords": [
+            "patient reported",
+            "parent said",
+            "caregiver stated",
+            "client mentioned",
+            "feels",
+            "wants to",
+            "goal is",
+            "complaint",
+            "concerned about"
+          ],
+          "prompt": "Patient or caregiver reported information, complaints, and goals"
+        },
+        {
+          "name": "Objective",
+          "keywords": [
+            "practiced",
+            "completed",
+            "performed",
+            "demonstrated",
+            "achieved",
+            "accuracy",
+            "score",
+            "trials",
+            "minutes",
+            "repetitions",
+            "attempts",
+            "observed",
+            "exhibited",
+            "presented with",
+            "engaged in"
+          ],
+          "prompt": "Observed behaviors, tasks completed, measurements, and data"
+        },
+        {
+          "name": "Assessment",
+          "keywords": [
+            "progressing",
+            "improving",
+            "declining",
+            "maintaining",
+            "plateaued",
+            "appropriate",
+            "age-appropriate",
+            "delayed",
+            "impaired",
+            "functional",
+            "appears",
+            "seems",
+            "demonstrates ability",
+            "struggles with",
+            "difficulty with"
+          ],
+          "prompt": "Clinical judgment and interpretation of the session"
+        },
+        {
+          "name": "Plan",
+          "keywords": [
+            "continue",
+            "next session",
+            "will work on",
+            "homework",
+            "practice",
+            "follow-up",
+            "recommend",
+            "suggest",
+            "plan to",
+            "upcoming",
+            "scheduled"
+          ],
+          "prompt": "Treatment plan, homework, and next steps"
+        }
+      ]
+    },
+    {
+      "format": "DAP",
+      "sections": [
+        {
+          "name": "Data",
+          "keywords": [
+            "practiced",
+            "completed",
+            "performed",
+            "demonstrated",
+            "achieved",
+            "accuracy",
+            "score",
+            "trials",
+            "observed",
+            "exhibited"
+          ],
+          "prompt": "Objective data from the session including activities and measurements"
+        },
+        {
+          "name": "Assessment",
+          "keywords": [
+            "progressing",
+            "improving",
+            "appropriate",
+            "demonstrates",
+            "struggles",
+            "difficulty"
+          ],
+          "prompt": "Clinical assessment of patient progress and performance"
+        },
+        {
+          "name": "Plan",
+          "keywords": [
+            "continue",
+            "next session",
+            "will work on",
+            "homework",
+            "recommend"
+          ],
+          "prompt": "Plan for ongoing treatment and next steps"
+        }
+      ]
+    },
+    {
+      "format": "Progress Report",
+      "sections": [
+        {
+          "name": "Background",
+          "keywords": [
+            "diagnosis",
+            "referred",
+            "history",
+            "initial",
+            "baseline"
+          ],
+          "prompt": "Patient background and treatment history"
+        },
+        {
+          "name": "Progress",
+          "keywords": [
+            "progress",
+            "improvement",
+            "gained",
+            "achieved",
+            "mastered",
+            "developed",
+            "increased",
+            "decreased",
+            "from baseline"
+          ],
+          "prompt": "Progress made toward treatment goals"
+        },
+        {
+          "name": "Current Status",
+          "keywords": [
+            "currently",
+            "now",
+            "present",
+            "demonstrates",
+            "able to",
+            "can perform"
+          ],
+          "prompt": "Current functional status and abilities"
+        },
+        {
+          "name": "Recommendations",
+          "keywords": [
+            "recommend",
+            "suggest",
+            "continue",
+            "discharge",
+            "increase",
+            "decrease",
+            "maintain"
+          ],
+          "prompt": "Recommendations for ongoing or future treatment"
+        }
+      ]
+    },
+    {
+      "format": "Custom",
+      "sections": [
+        {
+          "name": "Session Notes",
+          "keywords": [],
+          "prompt": "Freeform session documentation"
+        }
+      ]
+    }
+  ],
+  "commonPhrases": {
+    "greetings": [
+      "Session began with",
+      "Patient arrived",
+      "Client presented"
+    ],
+    "engagement": [
+      "Patient was cooperative",
+      "Client demonstrated good attention",
+      "Engagement was appropriate",
+      "Required multiple cues",
+      "Independently completed"
+    ],
+    "performance": [
+      "with 80% accuracy",
+      "with minimal cues",
+      "with moderate cues",
+      "with maximum cues",
+      "independently"
+    ]
+  }
+}
